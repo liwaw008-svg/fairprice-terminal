@@ -1,0 +1,252 @@
+.desk {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg-void);
+}
+
+/* deskBoot: the command bar and grid wipe in top to bottom on first paint. */
+.commandBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--bg-panel) 0%, var(--bg-base) 100%);
+  animation: deskBoot var(--dur-mid) var(--ease-out) 1;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--text-hi);
+}
+
+.tagline {
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  color: var(--phosphor-dim);
+}
+
+.counters {
+  display: flex;
+  gap: 18px;
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.counter {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: var(--text-hi);
+}
+
+.chain {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.net,
+.contract,
+.wallet {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+}
+
+.netVal {
+  color: var(--amber);
+  letter-spacing: 0.06em;
+}
+
+.addr {
+  color: var(--phosphor);
+  letter-spacing: 0.04em;
+}
+
+.addrOff {
+  color: var(--down);
+  letter-spacing: 0.08em;
+  font-size: 10px;
+}
+
+.connect {
+  padding: 8px 14px;
+  border: 1px solid var(--phosphor-dim);
+  background: transparent;
+  color: var(--phosphor);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: box-shadow var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
+}
+
+.connect:hover {
+  background: var(--bg-panel-2);
+  box-shadow: var(--glow-phosphor);
+  color: var(--text-hi);
+}
+
+.banner {
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--amber-dim);
+  background: oklch(83% 0.16 82 / 0.08);
+  color: var(--amber);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.walletOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(0 8 5 / 78%);
+  backdrop-filter: blur(5px);
+}
+
+.walletDialog {
+  width: min(420px, 100%);
+  padding: 24px;
+  border: 1px solid var(--phosphor-dim);
+  background: var(--bg-panel);
+  box-shadow: var(--glow-phosphor);
+}
+
+.walletDialog h2 { margin: 4px 0 8px; color: var(--text-hi); font-size: 20px; }
+.walletDialog p { margin: 0; color: var(--text-lo); font-size: 12px; line-height: 1.55; }
+.walletEyebrow { color: var(--phosphor) !important; font-family: var(--font-mono); font-size: 10px !important; letter-spacing: .16em; }
+.walletChoices { display: grid; gap: 8px; margin-top: 20px; }
+.walletChoices button, .walletCancel { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .09em; }
+.walletChoices button { padding: 12px; border: 1px solid var(--line-bright); background: var(--bg-void); color: var(--phosphor); text-align: left; }
+.walletChoices button:hover { border-color: var(--phosphor); box-shadow: var(--glow-phosphor); }
+.walletCancel { margin-top: 16px; padding: 7px 0; border: 0; background: transparent; color: var(--text-lo); }
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 32fr) minmax(0, 34fr) minmax(0, 34fr);
+  flex: 1 1 auto;
+  min-height: 0;
+  animation: deskBoot var(--dur-slow) var(--ease-out) 1;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  border-right: 1px solid var(--line);
+  background: var(--bg-base);
+}
+
+.center {
+  min-height: 0;
+  min-width: 0;
+}
+
+.right {
+  min-height: 0;
+  min-width: 0;
+  border-left: 1px solid var(--line);
+}
+
+.filterStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-panel-2);
+}
+
+.filterChip {
+  padding: 4px 8px;
+  border: 1px solid var(--line-dim);
+  background: var(--bg-void);
+  color: var(--text-lo);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.filterChip em {
+  font-style: normal;
+  color: var(--text-faint);
+  margin-left: 3px;
+}
+
+.filterChip:hover {
+  color: var(--text-hi);
+  border-color: var(--line-bright);
+}
+
+.filterOn {
+  color: var(--bg-void);
+  background: var(--phosphor);
+  border-color: var(--phosphor);
+}
+
+.filterOn em {
+  color: var(--bg-void);
+}
+
+/* Responsive: collapse to stacked panels on narrow viewports. */
+@media (max-width: 1080px) {
+  .desk {
+    height: auto;
+    min-height: 100dvh;
+    overflow: auto;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .left,
+  .center,
+  .right {
+    border-left: none;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .left {
+    min-height: 340px;
+  }
+  .center {
+    min-height: 420px;
+  }
+  .right {
+    min-height: 520px;
+  }
+}
+
+@media (max-width: 620px) {
+  .counters {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .chain {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}

@@ -1,0 +1,196 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  background: var(--bg-base);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 30px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-panel-2);
+}
+
+.sel {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--phosphor);
+}
+
+.blank {
+  padding: 32px 16px;
+  font-size: 11px;
+  color: var(--text-faint);
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.dialWrap {
+  display: flex;
+  justify-content: center;
+  padding: 14px 8px 4px;
+}
+
+.dial {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+}
+
+.track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.band {
+  fill: none;
+  stroke: var(--phosphor);
+  stroke-width: 8;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px oklch(84% 0.19 150 / 0.5));
+}
+
+.tick {
+  stroke: var(--line-bright);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.askTick {
+  stroke: var(--amber);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 3px oklch(83% 0.16 82 / 0.6));
+}
+
+.needle {
+  stroke: var(--phosphor);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px oklch(84% 0.19 150 / 0.7));
+}
+
+.needleIdle {
+  stroke: var(--text-faint);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.hub {
+  fill: var(--bg-void);
+  stroke: var(--line-bright);
+  stroke-width: 1.5;
+}
+
+.midLabel {
+  fill: var(--text-lo);
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  font-family: var(--font-mono);
+}
+
+.midValue {
+  fill: var(--text-hi);
+  font-size: 18px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.bandRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-dim);
+}
+
+.bandCell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  border-right: 1px solid var(--line-dim);
+  font-size: 13px;
+  color: var(--text-mid);
+}
+
+.bandCell:last-child {
+  border-right: none;
+}
+
+.bandStrong {
+  color: var(--text-hi);
+  background: var(--bg-panel);
+}
+
+/* deltaFlash: brief phosphor wash when a figure changes. */
+.flash {
+  animation: deltaFlash 600ms var(--ease-out) 1;
+}
+
+.metaRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-bottom: 1px solid var(--line-dim);
+}
+
+.metaCell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  border-right: 1px solid var(--line-dim);
+  font-size: 12px;
+  color: var(--text-mid);
+}
+
+.metaCell:last-child {
+  border-right: none;
+}
+
+.confWrap {
+  margin-top: auto;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-panel);
+}
+
+.confHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--text-hi);
+}
+
+.confTrack {
+  height: 8px;
+  background: var(--bg-void);
+  border: 1px solid var(--line-dim);
+  overflow: hidden;
+}
+
+.confFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--amber-dim), var(--phosphor));
+  transition: width var(--dur-settle) var(--ease-out);
+}
+
+.up {
+  color: var(--phosphor);
+}
+.dn {
+  color: var(--down);
+}
+.flat {
+  color: var(--text-lo);
+}

@@ -1,0 +1,9 @@
+{
+  "name": "fairprice-terminal",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build:cloudflare": "node scripts/build-cloudflare.mjs",
+    "test:rpc": "node --test tests/rpc/*.test.mjs"
+  }
+}

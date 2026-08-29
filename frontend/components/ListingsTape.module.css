@@ -1,0 +1,156 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+  border-top: 1px solid var(--line-dim);
+}
+
+.head,
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) 0.7fr 0.8fr 1fr 1fr 1fr 0.9fr;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+}
+
+.head {
+  height: 26px;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--text-faint);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-panel-2);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.body {
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.empty {
+  padding: 18px 12px;
+  font-size: 11px;
+  color: var(--text-faint);
+  letter-spacing: 0.08em;
+}
+
+.row {
+  position: relative;
+  width: 100%;
+  height: 30px;
+  border: none;
+  border-bottom: 1px solid var(--line-dim);
+  background: var(--bg-row-alt);
+  text-align: left;
+  font-size: 11.5px;
+  color: var(--text-mid);
+  overflow: hidden;
+}
+
+.row:nth-child(even) {
+  background: var(--bg-row);
+}
+
+/* rowSweep: phosphor highlight sweep on hover and selection. */
+.row::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    oklch(84% 0.19 150 / 0.14) 45%,
+    oklch(84% 0.19 150 / 0.02) 60%,
+    transparent 100%
+  );
+  background-size: 220% 100%;
+  background-position: -140% 0;
+  opacity: 0;
+}
+
+.row:hover::after {
+  opacity: 1;
+  animation: rowSweep var(--dur-slow) var(--ease-out) 1;
+}
+
+.row:hover {
+  color: var(--text-hi);
+  background: var(--bg-panel-2);
+}
+
+.active {
+  color: var(--text-hi);
+  background: var(--bg-panel-2);
+  box-shadow: inset 2px 0 0 0 var(--phosphor);
+}
+
+.active::after {
+  opacity: 1;
+  animation: rowSweep var(--dur-slow) var(--ease-out) 1;
+}
+
+.cSym {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-weight: 500;
+  color: var(--text-hi);
+}
+
+.title {
+  font-style: normal;
+  font-size: 9.5px;
+  color: var(--text-faint);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cCat,
+.cCond {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--text-lo);
+}
+
+.cNum {
+  text-align: right;
+}
+
+.cState {
+  text-align: right;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+}
+
+.up {
+  color: var(--phosphor);
+}
+.dn {
+  color: var(--down);
+}
+.flat {
+  color: var(--text-lo);
+}
+
+.tag_appraised {
+  color: var(--phosphor);
+}
+.tag_rejected {
+  color: var(--down);
+}
+.tag_unpriced {
+  color: var(--amber);
+}
+
+.s_rejected .cSym {
+  color: var(--down-dim);
+}
