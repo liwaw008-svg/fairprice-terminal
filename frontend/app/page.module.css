@@ -1,11 +1,37 @@
 .desk {
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
+  min-height: 100dvh;
+  overflow-x: hidden;
   background: var(--bg-void);
 }
+
+.hero { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr); gap:48px; align-items:center; padding:74px clamp(24px,6vw,96px) 64px; border-bottom:1px solid var(--line); background:radial-gradient(circle at 78% 34%,oklch(84% .19 150/.09),transparent 30%),linear-gradient(135deg,var(--bg-base),var(--bg-void)); }
+.kicker { margin:0 0 20px; color:var(--amber); font:10px/1 var(--font-mono); letter-spacing:.23em; }
+.hero h1 { margin:0; max-width:820px; color:var(--text-hi); font:700 clamp(42px,6.2vw,88px)/.94 var(--font-sans); letter-spacing:-.065em; }
+.hero h1 em { color:var(--phosphor); font-style:normal; }
+.heroText { max-width:700px; margin:30px 0; color:var(--text-mid); font:15px/1.7 var(--font-sans); }
+.heroActions { display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
+.heroActions button { padding:15px 20px; border:1px solid var(--phosphor); background:var(--phosphor); color:var(--bg-void); font:700 11px var(--font-mono); letter-spacing:.1em; }
+.heroActions a { color:var(--text-mid); font:10px var(--font-mono); letter-spacing:.12em; }
+.marketCard { min-height:350px; border:1px solid var(--line-bright); padding:25px; background:linear-gradient(180deg,var(--bg-panel),var(--bg-void)); box-shadow:18px 18px 0 oklch(84% .19 150/.05); }
+.marketTop,.signals { display:flex; justify-content:space-between; gap:14px; color:var(--text-lo); font:9px var(--font-mono); letter-spacing:.13em; }
+.marketTop b { color:var(--amber); }
+.range { display:flex; flex-direction:column; gap:13px; padding:60px 0 42px; }
+.range small { color:var(--text-lo); font:9px var(--font-mono); letter-spacing:.16em; }
+.range strong { color:var(--text-hi); font:600 clamp(28px,3vw,48px) var(--font-mono); letter-spacing:-.06em; }
+.range span { color:var(--phosphor); font:10px var(--font-mono); letter-spacing:.12em; }
+.signals { padding-top:18px; border-top:1px solid var(--line); }
+.signals i { display:inline-block; width:7px; height:7px; margin-right:7px; border-radius:50%; }
+.good { background:var(--phosphor); box-shadow:0 0 8px var(--phosphor); }.warn{background:var(--amber)}
+.spark { height:58px; margin-top:24px; display:flex; align-items:flex-end; gap:6px; border-bottom:1px solid var(--line); }
+.spark i { flex:1; background:var(--phosphor-dim); opacity:.72; }
+.spark i:nth-child(1){height:22%}.spark i:nth-child(2){height:35%}.spark i:nth-child(3){height:31%}.spark i:nth-child(4){height:48%}.spark i:nth-child(5){height:44%}.spark i:nth-child(6){height:65%}.spark i:nth-child(7){height:58%}.spark i:nth-child(8){height:79%}.spark i:nth-child(9){height:70%}.spark i:nth-child(10){height:92%;background:var(--amber)}
+.method { display:grid; grid-template-columns:repeat(3,1fr); border-bottom:1px solid var(--line); }
+.method article { display:grid; grid-template-columns:auto 1fr; gap:18px; padding:28px clamp(20px,3vw,48px); border-right:1px solid var(--line); }
+.method article:last-child{border-right:0}.method span{color:var(--phosphor);font:10px var(--font-mono)}.method b{color:var(--text-hi);font:11px var(--font-mono);letter-spacing:.12em}.method p{margin:8px 0 0;color:var(--text-lo);font:12px/1.55 var(--font-sans)}
+.deskTitle { display:flex; align-items:end; justify-content:space-between; gap:24px; padding:48px clamp(18px,3vw,48px) 20px; background:var(--bg-base); }
+.deskTitle span{color:var(--amber);font:9px var(--font-mono);letter-spacing:.2em}.deskTitle h2{margin:5px 0 0;color:var(--text-hi);font:600 30px var(--font-sans);letter-spacing:-.04em}.deskTitle p{margin:0;color:var(--text-lo);font:10px var(--font-mono)}
 
 /* deskBoot: the command bar and grid wipe in top to bottom on first paint. */
 .commandBar {
@@ -145,8 +171,7 @@
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 32fr) minmax(0, 34fr) minmax(0, 34fr);
-  flex: 1 1 auto;
-  min-height: 0;
+  min-height: 650px;
   animation: deskBoot var(--dur-slow) var(--ease-out) 1;
 }
 
@@ -220,6 +245,7 @@
   .grid {
     grid-template-columns: 1fr;
   }
+  .hero{grid-template-columns:1fr}.method{grid-template-columns:1fr}.method article{border-right:0;border-bottom:1px solid var(--line)}
   .left,
   .center,
   .right {

@@ -106,6 +106,30 @@ export default function Page() {
     <main className={styles.desk}>
       <PriceTicker listings={state.listings} />
 
+      <section className={styles.hero}>
+        <div className={styles.heroCopy}>
+          <p className={styles.kicker}>GENLAYER / PUBLIC MARKET INTELLIGENCE</p>
+          <h1>The price is a claim.<br /><em>Consensus is the proof.</em></h1>
+          <p className={styles.heroText}>FairPrice turns scattered market evidence into an auditable valuation. Independent validators compare live references, reject weak signals, and publish one explainable range on-chain.</p>
+          <div className={styles.heroActions}>
+            <button type="button" onClick={onConnect}>{wallet ? `DESK ${shortHash(wallet, 6, 4)}` : 'OPEN A VALUATION DESK'}</button>
+            <a href={explorerContractUrl(CONTRACT_ADDRESS)} target="_blank" rel="noreferrer">VERIFY THE CONTRACT ↗</a>
+          </div>
+        </div>
+        <div className={styles.marketCard}>
+          <div className={styles.marketTop}><span>REFERENCE BASKET / LIVE</span><b>FP–01</b></div>
+          <div className={styles.range}><small>CONSENSUS RANGE</small><strong>$1,840 — $2,120</strong><span>87% EVIDENCE CONFIDENCE</span></div>
+          <div className={styles.signals}><span><i className={styles.good}/>3 VERIFIED SOURCES</span><span><i className={styles.warn}/>1 OUTLIER REJECTED</span></div>
+          <div className={styles.spark}><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div>
+        </div>
+      </section>
+
+      <section className={styles.method}>
+        <article><span>01</span><div><b>LIST THE GOOD</b><p>Describe the item and anchor its condition in a public record.</p></div></article>
+        <article><span>02</span><div><b>GATHER COMPARABLES</b><p>Validators inspect independent market sources—not a seller&apos;s preferred quote.</p></div></article>
+        <article><span>03</span><div><b>SETTLE THE RANGE</b><p>The contract publishes the median, confidence, and rejected evidence.</p></div></article>
+      </section>
+
       <header className={styles.commandBar}>
         <div className={styles.identity}>
           <span className={styles.brand}>FAIRPRICE TERMINAL</span>
@@ -189,6 +213,7 @@ export default function Page() {
         <div className={styles.banner}>Read error: {state.error}</div>
       )}
 
+      <div className={styles.deskTitle}><div><span>LIVE VALUATION FLOOR</span><h2>Evidence desk</h2></div><p>{state.listings.length ? `${state.listings.length} active instruments` : 'No instruments yet — connect a wallet to open the first public valuation.'}</p></div>
       <div className={styles.grid}>
         <section className={styles.left} aria-label="Listings tape">
           <div className={styles.filterStrip}>
